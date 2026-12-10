@@ -161,6 +161,7 @@ section{position:relative}
   letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:6px}
 .b-stock{background:var(--gold);color:var(--ink)}
 .b-order{background:rgba(6,24,12,.82);color:var(--gold);border:1px solid var(--line)}
+.b-pre{background:var(--red);color:#fff}
 .ftag{position:absolute;top:10px;right:10px;font-family:var(--tech);font-size:10.5px;font-weight:700;
   letter-spacing:.05em;text-transform:uppercase;background:rgba(6,24,12,.7);color:#3c594a;padding:4px 8px;border-radius:6px;border:1px solid var(--line)}
 .quick{position:absolute;left:10px;right:10px;bottom:10px;transform:translateY(140%);opacity:0;transition:.25s ease}
@@ -943,3 +944,19 @@ section[id], div[id]{scroll-margin-top:96px}
 .popt.on{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:700}
 .popt.on span{color:var(--ink)}
 .price .now small{font-size:.62em;font-weight:500;color:var(--muted);margin-right:4px}
+
+/* Doomsday pre-order (TASK: CAMPAIGN in js/app.js) */
+.topbar a{text-decoration:underline;text-underline-offset:2px}
+@media (max-width:600px){.topbar span{white-space:normal}}
+.pmodal__note--pre{color:var(--paper)}
+.doomsday .pcard .btn-ghost{color:var(--paper)}
+.doomsday .ftag{display:none}
+.pmodal__note--pre a{color:var(--gold-2);font-weight:700;text-decoration:underline}
+.conote{margin:6px 0 4px;padding:11px 13px;border-radius:10px;background:rgba(211,18,42,.07);
+  border:1px solid rgba(211,18,42,.28);font-size:13px;line-height:1.5;color:var(--paper)}
+/* small screens: the fandom tag sat on top of the stock/pre-order badge, and the
+   discount badge could run off the card edge */
+@media (max-width:600px){
+  .pcard .ftag{display:none}
+  .pcard .price{flex-wrap:wrap;row-gap:4px}
+}

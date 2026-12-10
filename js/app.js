@@ -132,20 +132,25 @@ var FAQ = [
    TASK: CAMPAIGN
    Products with campaign:"Doomsday" (see the MARVEL & DC list) get
    the red Pre-order badge, their own row at the top of the Shop page
-   and the pre-order note instead of the usual payment line.
+   and the pre-order note instead of the usual payment line. They stay
+   on sale after the offer ends — to change a price, edit now:/was:.
 
-   on:    true while it runs. false hides the strip, the row AND those
-          products, so the pre-order prices can't be ordered any more.
-   ends:  the last day of the offer, written year-month-day. From the
-          day after, everything switches off by itself (Dhaka time),
-          even if on: is still true.
-   strip: the yellow line across the top of every page while it runs.
-   note:  the small line under the buttons on each Doomsday product.   */
+   on:     true shows the Doomsday row on the Shop page and the chat
+           answer. false hides them (the products stay on sale).
+   ends:   last day of the 50%-off offer, written year-month-day. From
+           the day after (Dhaka time) the yellow strip disappears and
+           the row and chat answer switch to the after text below.
+   strip:  the yellow line across the top of every page until ends.
+   blurb:  the line under the row's heading until ends.
+   after:  the line under the row's heading from the day after ends.
+   note:   the small line under the buttons on each Doomsday product.  */
 var CAMPAIGN = {
   on:    true,
   name:  "Doomsday",
   ends:  "2027-01-10",
   strip: "⚡ Doomsday pre-order · 50% off till 10 Jan · <a href='shop.html#doomsday'>Shop now →</a>",
+  blurb: "50% off every piece till 10 January 2027. No advance payment — we call you within 1 day to confirm and deliver in 7–10 days. FREE Mjolnir keyring with the Doom mask or any 2 pieces. Stock is limited.",
+  after: "Made to order for the fans. No advance payment — we call you within 1 day to confirm and deliver in 7–10 days. FREE Mjolnir keyring with the Doom mask or any 2 pieces.",
   note:  "Pre-order · no advance payment · we call you within 1 day to confirm · delivered in 7–10 days. Need it sooner? <a href='contact.html'>Message us</a> — urgent orders are at the regular price."
 };
 
@@ -241,6 +246,8 @@ var CAMPAIGN = {
     was:    "2399",                        old price, "" for none
     img:    "images/katana-zenitsu.jpg",   the shop card photo
     imgs:   [...],                         OPTIONAL extra photos
+    poster: true,                          OPTIONAL: photos are 4:5 posters,
+                                           show them whole (no square crop)
     desc:   "...",                         OPTIONAL paragraph
     specs:  ["...","..."]},                OPTIONAL bullet points
 
@@ -356,31 +363,32 @@ var PRODUCTS = [
 
  /* ---- DOOMSDAY PRE-ORDER (Marvel) — see TASK: CAMPAIGN ----
     now: is the pre-order price, was: the regular price.
-    badge:"pre" shows the red Pre-order badge.                    */
- {name:"Doctor Doom Mask", sub:"Marvel · Avengers: Doomsday", fandom:"Marvel & DC", type:"Cosplay mask", badge:"pre", campaign:"Doomsday", now:"1550", was:"3100", img:"images/doom-mask.jpg",
+    badge:"pre" shows the red Pre-order badge.
+    poster:true shows the whole 4:5 poster instead of a square crop. */
+ {name:"Doctor Doom Mask", sub:"Marvel · Avengers: Doomsday", fandom:"Marvel & DC", type:"Cosplay mask", badge:"pre", campaign:"Doomsday", poster:true, now:"1550", was:"3100", img:"images/doom-mask.jpg",
   desc:"Victor Von Doom does not ask. He rules. The iron faceplate of Marvel's greatest villain as a wearable mask — for cosplay, premiere night or the throne room shelf. Wear your character to the theatre.",
   specs:["Wearable mask","FREE Mjolnir keyring with this mask","Pre-order — no advance payment","Delivered in 7–10 days","Limited stock"]},
 
- {name:"Crown of Loki", sub:"Marvel · Loki horned helmet", fandom:"Marvel & DC", type:"Cosplay mask", badge:"pre", campaign:"Doomsday", now:"989", was:"1978", img:"images/loki-crown.jpg",
+ {name:"Crown of Loki", sub:"Marvel · Loki horned helmet", fandom:"Marvel & DC", type:"Cosplay mask", badge:"pre", campaign:"Doomsday", poster:true, now:"989", was:"1978", img:"images/loki-crown.jpg",
   desc:"Burdened with glorious purpose. The God of Mischief's horned helmet, printed in Dhaka — wear it to the premiere or let it rule your shelf.",
   specs:["Wearable helmet","FREE Mjolnir keyring with any 2 Doomsday pieces","Pre-order — no advance payment","Delivered in 7–10 days","Limited stock"]},
 
- {name:"Cyclops Visor", sub:"Marvel · X-Men", fandom:"Marvel & DC", type:"Cosplay mask", badge:"pre", campaign:"Doomsday", now:"989", was:"1978", img:"images/cyclops-visor.jpg",
+ {name:"Cyclops Visor", sub:"Marvel · X-Men", fandom:"Marvel & DC", type:"Cosplay mask", badge:"pre", campaign:"Doomsday", poster:true, now:"989", was:"1978", img:"images/cyclops-visor.jpg",
   imgs:["images/cyclops-visor.jpg","images/cyclops-visor-black.jpg"],
   options:[{label:"Yellow", now:"989", was:"1978"},
            {label:"Black",  now:"989", was:"1978"}],
   desc:"The X-Men are back for Doomsday and Scott Summers leads with his visor. Pick a yellow or black frame and walk into the theatre like the team leader.",
   specs:["Wearable visor","Yellow or black","FREE Mjolnir keyring with any 2 Doomsday pieces","Pre-order — no advance payment","Delivered in 7–10 days"]},
 
- {name:"Scarlet Witch Tiara", sub:"Marvel · Wanda Maximoff", fandom:"Marvel & DC", type:"Wand or prop", badge:"pre", campaign:"Doomsday", now:"719", was:"1438", img:"images/scarlet-tiara.jpg",
+ {name:"Scarlet Witch Tiara", sub:"Marvel · Wanda Maximoff", fandom:"Marvel & DC", type:"Wand or prop", badge:"pre", campaign:"Doomsday", poster:true, now:"719", was:"1438", img:"images/scarlet-tiara.jpg",
   desc:"Chaos magic, crowned. Wanda Maximoff's Scarlet Witch tiara — for cosplay, premiere night or a shelf that needs a little reality-bending.",
   specs:["Wearable tiara","FREE Mjolnir keyring with any 2 Doomsday pieces","Pre-order — no advance payment","Delivered in 7–10 days","Limited stock"]},
 
- {name:"Time Stone Locket", sub:"Marvel · Doctor Strange · Eye of Agamotto", fandom:"Marvel & DC", type:"Wand or prop", badge:"pre", campaign:"Doomsday", now:"429", was:"858", img:"images/time-stone-locket.jpg",
+ {name:"Time Stone Locket", sub:"Marvel · Doctor Strange · Eye of Agamotto", fandom:"Marvel & DC", type:"Wand or prop", badge:"pre", campaign:"Doomsday", poster:true, now:"429", was:"858", img:"images/time-stone-locket.jpg",
   desc:"The Eye of Agamotto — the locket that guards the Time Stone. Wear the Sorcerer Supreme's relic and see how many futures end with you at the premiere.",
   specs:["Doctor Strange's Eye of Agamotto","FREE Mjolnir keyring with any 2 Doomsday pieces","Pre-order — no advance payment","Delivered in 7–10 days","Limited stock"]},
 
- {name:"Doctor Strange Sling Ring", sub:"Marvel · Doctor Strange", fandom:"Marvel & DC", type:"Wand or prop", badge:"pre", campaign:"Doomsday", now:"329", was:"658", img:"images/sling-ring.jpg",
+ {name:"Doctor Strange Sling Ring", sub:"Marvel · Doctor Strange", fandom:"Marvel & DC", type:"Wand or prop", badge:"pre", campaign:"Doomsday", poster:true, now:"329", was:"658", img:"images/sling-ring.jpg",
   desc:"The two-finger sling ring the Masters of the Mystic Arts use to open portals. The portals are up to you — the ring is ready.",
   specs:["Wearable two-finger ring","FREE Mjolnir keyring with any 2 Doomsday pieces","Pre-order — no advance payment","Delivered in 7–10 days","Limited stock"]},
 
@@ -552,20 +560,22 @@ function amiAsProduct(a){
           specs:["3D printed with a crochet-knit texture","Hard, durable print — a desk piece, not a soft toy","Colours may vary slightly"]};
 }
 var CATALOG = PRODUCTS.concat(DECOR).concat(AMI.map(amiAsProduct));
-/* the Doomsday pre-order switches itself off after CAMPAIGN.ends (Dhaka time) */
+/* Doomsday: the products always stay on sale. CAMPAIGN_ON shows the Shop
+   row and chat answer; CAMPAIGN_LIVE (until CAMPAIGN.ends, Dhaka time)
+   adds the yellow strip and the 50%-off wording. */
+var CAMPAIGN_ON = (typeof CAMPAIGN!=="undefined") && !!CAMPAIGN.on;
 var CAMPAIGN_LIVE = (function(){
-  if(typeof CAMPAIGN==="undefined"||!CAMPAIGN.on) return false;
+  if(!CAMPAIGN_ON) return false;
   var end=new Date(CAMPAIGN.ends+"T23:59:59+06:00").getTime();
   return isNaN(end) ? true : Date.now()<=end;
 })();
-if(!CAMPAIGN_LIVE) CATALOG=CATALOG.filter(function(p){ return !p.campaign; });
-function campaignItems(){ return CAMPAIGN_LIVE ? CATALOG.filter(function(p){ return !!p.campaign; }) : []; }
-if(CAMPAIGN_LIVE && campaignItems().length){
-  FAQ.unshift({q:CAMPAIGN.name+" pre-order?",
+function campaignItems(){ return CATALOG.filter(function(p){ return !!p.campaign; }); }
+if(CAMPAIGN_ON && campaignItems().length){
+  FAQ.unshift({q:CAMPAIGN.name+(CAMPAIGN_LIVE?" pre-order?":" collection?"),
     k:["doomsday","pre-order","preorder","pre order","doom","loki","cyclops","visor","scarlet","wanda","tiara","time stone","agamotto","locket","sling","mjolnir"],
-    a:"Avengers: "+CAMPAIGN.name+" pre-order — 50% off till 10 January 2027:\n"+
+    a:(CAMPAIGN_LIVE?"Avengers: "+CAMPAIGN.name+" pre-order — 50% off till 10 January 2027:\n":"Avengers: "+CAMPAIGN.name+" collection:\n")+
       campaignItems().map(function(p){ return p.name+" "+p.now+"৳"; }).join(" · ")+
-      "\nNo advance payment — we call you within 1 day to confirm and deliver in 7–10 days. FREE Mjolnir keyring with the Doom mask or any 2 Doomsday pieces. Stock is limited."});
+      "\nNo advance payment — we call you within 1 day to confirm and deliver in 7–10 days. FREE Mjolnir keyring with the Doom mask or any 2 Doomsday pieces."+(CAMPAIGN_LIVE?" Stock is limited.":"")});
 }
 /* products with options show "from" their cheapest option */
 CATALOG.forEach(function(p){
@@ -725,7 +735,7 @@ function pcard(p){
   var many=!!(p.options&&p.options.length>1);
   var price='<span class="now">'+(many?'<small>from</small>':'')+p.now+'৳</span>'+(p.was?'<span class="was">'+p.was+'৳</span><span class="off">'+pct(p.now,p.was)+'</span>':'');
   var key=encodeURIComponent(p.name);
-  return '<article class="pcard" data-open="'+key+'" role="button" tabindex="0">'+
+  return '<article class="pcard'+(p.poster?' pcard--poster':'')+'" data-open="'+key+'" role="button" tabindex="0">'+
     '<div class="pcard__media">'+badge+'<span class="ftag">'+p.fandom+'</span>'+
     '<img src="'+p.img+'" alt="'+p.name+'" loading="lazy">'+
     (productShots(p).length>1?'<span class="shots">'+productShots(p).length+' photos</span>':'')+
@@ -825,18 +835,19 @@ function openProduct(name){
   var shots=productShots(p);
   var gallery;
   if(shots.length>1){
-    gallery='<div class="pmodal__media gal">'+badge+
+    gallery='<div class="pmodal__media gal'+(p.poster?' fit':'')+'">'+badge+
       '<div class="gal__stage" id="galStage">'+
         shots.map(function(src,i){return '<img class="gal__img'+(i===0?" on":"")+'" src="'+src+'" alt="'+p.name+' — photo '+(i+1)+'">'}).join("")+
         '<button class="gal__nav gal__prev" id="galPrev" aria-label="Previous photo">&#8249;</button>'+
         '<button class="gal__nav gal__next" id="galNext" aria-label="Next photo">&#8250;</button>'+
         '<span class="gal__count" id="galCount">1 / '+shots.length+'</span>'+
+        '<span class="zoomhint">⤢ Tap to zoom</span>'+
       '</div>'+
       '<div class="gal__thumbs" id="galThumbs">'+
         shots.map(function(src,i){return '<button class="gal__thumb'+(i===0?" on":"")+'" data-i="'+i+'" aria-label="Photo '+(i+1)+'"><img src="'+src+'" alt=""></button>'}).join("")+
       '</div></div>';
   } else {
-    gallery='<div class="pmodal__media"><img src="'+shots[0]+'" alt="'+p.name+'">'+badge+'</div>';
+    gallery='<div class="pmodal__media'+(p.poster?' fit':'')+'" id="galSingle"><img src="'+shots[0]+'" alt="'+p.name+'">'+badge+'<span class="zoomhint">⤢ Tap to zoom</span></div>';
   }
   document.getElementById("pmodalPanel").innerHTML=
     '<button class="pmodal__x" aria-label="Close">&times;</button>'+
@@ -855,12 +866,17 @@ function openProduct(name){
         '<button class="btn btn-gold" id="pmAdd">Add to cart</button>'+
         '<button class="btn btn-ghost" id="pmBuy">Buy now</button>'+
       '</div>'+
-      ((p.campaign&&CAMPAIGN_LIVE)
+      ((p.campaign&&typeof CAMPAIGN!=="undefined")
         ? '<div class="pmodal__note pmodal__note--pre">'+CAMPAIGN.note+'</div>'
         : '<div class="pmodal__note">Cash on delivery, bKash or Nagad · delivered anywhere in Bangladesh · '+
           '<a href="custom.html">want it in a different size or colour?</a></div>')+
     '</div>';
   if(shots.length>1) initGallery(shots.length);
+  var zoomTarget=document.getElementById(shots.length>1?"galStage":"galSingle");
+  if(zoomTarget) zoomTarget.addEventListener("click",function(e){
+    if(e.target.closest(".gal__nav")) return;
+    openZoom(shots, GALLERY_POS?GALLERY_POS():0, p.name);
+  });
 
   var q=1;
   var qEl=document.getElementById("pmQty");
@@ -884,7 +900,90 @@ function openProduct(name){
   document.body.style.overflow="hidden";
   if(history.replaceState) history.replaceState(null,"","?p="+key);
 }
+/* ---------- full-screen photo viewer: tap/click a product photo ----------
+   Click or double-tap the photo to zoom in, drag or scroll to look around,
+   pinch also works on phones. Arrows/swipe move between photos, Esc closes. */
+var ZOOM={list:[],i:0,name:""};
+function ensureZoom(){
+  if(document.getElementById("zoomer")) return;
+  var z=document.createElement("div");
+  z.className="zoomer"; z.id="zoomer"; z.setAttribute("role","dialog"); z.setAttribute("aria-modal","true");
+  z.innerHTML='<div class="zoomer__stage" id="zoomStage"><img id="zoomImg" alt=""></div>'+
+    '<button class="zoomer__x" id="zoomX" aria-label="Close">&times;</button>'+
+    '<button class="zoomer__nav zoomer__prev" id="zoomPrev" aria-label="Previous photo">&#8249;</button>'+
+    '<button class="zoomer__nav zoomer__next" id="zoomNext" aria-label="Next photo">&#8250;</button>'+
+    '<div class="zoomer__bar"><span id="zoomCount"></span><span>Tap the photo to zoom</span></div>';
+  document.body.appendChild(z);
+  var stage=document.getElementById("zoomStage"), img=document.getElementById("zoomImg");
+  document.getElementById("zoomX").onclick=closeZoom;
+  document.getElementById("zoomPrev").onclick=function(e){e.stopPropagation();zoomShow(ZOOM.i-1);};
+  document.getElementById("zoomNext").onclick=function(e){e.stopPropagation();zoomShow(ZOOM.i+1);};
+  var drag=null, moved=false;
+  img.addEventListener("click",function(e){
+    e.stopPropagation();
+    if(moved){ moved=false; return; }
+    if(z.classList.contains("z")){ z.classList.remove("z"); img.style.width=""; return; }
+    var r=img.getBoundingClientRect(), fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height;
+    img.style.width=Math.round(Math.max(img.naturalWidth||0, r.width*1.8))+"px";
+    z.classList.add("z");
+    requestAnimationFrame(function(){
+      stage.scrollLeft=img.offsetWidth*fx-stage.clientWidth/2;
+      stage.scrollTop =img.offsetHeight*fy-stage.clientHeight/2;
+    });
+  });
+  stage.addEventListener("click",function(e){ if(e.target===stage) closeZoom(); });
+  /* mouse drag to pan while zoomed (touch scrolls natively) */
+  stage.addEventListener("mousedown",function(e){
+    if(!z.classList.contains("z")) return;
+    drag={x:e.clientX,y:e.clientY,l:stage.scrollLeft,t:stage.scrollTop}; moved=false; e.preventDefault();
+  });
+  window.addEventListener("mousemove",function(e){
+    if(!drag) return;
+    var dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    if(Math.abs(dx)+Math.abs(dy)>4) moved=true;
+    stage.scrollLeft=drag.l-dx; stage.scrollTop=drag.t-dy;
+  });
+  window.addEventListener("mouseup",function(){ drag=null; });
+  /* swipe between photos when not zoomed */
+  var x0=null;
+  stage.addEventListener("touchstart",function(e){ x0=(e.touches.length===1&&!z.classList.contains("z"))?e.touches[0].clientX:null; },{passive:true});
+  stage.addEventListener("touchend",function(e){
+    if(x0===null) return;
+    var dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>50){ moved=true; zoomShow(dx<0?ZOOM.i+1:ZOOM.i-1); setTimeout(function(){moved=false;},350); }
+    x0=null;
+  },{passive:true});
+  /* keys: handled here first so Esc closes the viewer, not the product */
+  window.addEventListener("keydown",function(e){
+    if(!z.classList.contains("on")) return;
+    if(e.key==="Escape"){ closeZoom(); e.stopPropagation(); e.preventDefault(); }
+    else if(e.key==="ArrowLeft"){ zoomShow(ZOOM.i-1); e.stopPropagation(); }
+    else if(e.key==="ArrowRight"){ zoomShow(ZOOM.i+1); e.stopPropagation(); }
+  },true);
+}
+function zoomShow(n){
+  var t=ZOOM.list.length; if(!t) return;
+  ZOOM.i=(n+t)%t;
+  var z=document.getElementById("zoomer"); z.classList.remove("z");
+  var img=document.getElementById("zoomImg"); img.style.width="";
+  img.src=ZOOM.list[ZOOM.i]; img.alt=ZOOM.name+" — photo "+(ZOOM.i+1);
+  document.getElementById("zoomCount").textContent=t>1?((ZOOM.i+1)+" / "+t):"";
+  z.classList.toggle("many",t>1);
+  if(GALLERY_NAV) GALLERY_NAV(ZOOM.i);
+}
+function openZoom(list,i,name){
+  ensureZoom();
+  ZOOM.list=list; ZOOM.name=name||"";
+  document.getElementById("zoomer").classList.add("on");
+  zoomShow(i||0);
+}
+function closeZoom(){
+  var z=document.getElementById("zoomer"); if(!z) return;
+  z.classList.remove("on","z");
+  var img=document.getElementById("zoomImg"); if(img) img.style.width="";
+}
 function closeProduct(){
+  closeZoom();
   var m=document.getElementById("pmodal"); if(!m)return;
   m.classList.remove("on"); document.body.style.overflow="";
   GALLERY_NAV=null; GALLERY_POS=null;
@@ -971,8 +1070,10 @@ function initShop(){
   }).join(""));
   fill("amirow",AMI.map(function(a){return pcard(amiAsProduct(a))}).join(""));
   var doomSec=document.getElementById("doomsday"), drops=campaignItems();
-  if(doomSec && drops.length){
+  if(doomSec && CAMPAIGN_ON && drops.length){
     fill("doomrow",drops.map(pcard).join(""));
+    var bl=document.getElementById("doomblurb");
+    if(bl) bl.textContent = CAMPAIGN_LIVE ? CAMPAIGN.blurb : CAMPAIGN.after;
     doomSec.style.display="";
     if(location.hash==="#doomsday") setTimeout(function(){ doomSec.scrollIntoView({behavior:"smooth"}); },250);
   }
@@ -1062,7 +1163,7 @@ function deliveryFee(){
 }
 /* Doomsday pre-order line at checkout (free keyring: Doom mask, or any 2 other pieces) */
 function preorderNote(c){
-  if(!CAMPAIGN_LIVE) return "";
+  if(typeof CAMPAIGN==="undefined") return "";
   var doom=0, other=0;
   c.forEach(function(i){
     var p=findProduct(i.name); if(!p||!p.campaign) return;

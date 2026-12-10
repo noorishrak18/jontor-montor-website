@@ -100,8 +100,8 @@ var FAQ = [
   k:["cost","price","pricing","how much","rate","charge","taka"],
   a:"Everything in the Shop has its price listed on the product page.\nCustom jobs are priced individually — it depends on size, material and finishing. Send the details on the Get a quote page and we'll quote it, usually within hours. No obligation."},
  {q:"How fast is delivery?",
-  k:["delivery","deliver","shipping","ship","how long","lead time","days","time","fast","when"],
-  a:"Inside Dhaka: usually 1–3 days after the print is done.\nAnywhere else in Bangladesh: by courier.\nMade-to-order pieces get a lead time confirmed after you order — average turnaround is about a week."},
+  k:["delivery","deliver","shipping","ship","how long","lead time","days","time","fast","when","delivery charge","charge","courier"],
+  a:"Delivery charge: "+CONFIG.deliveryDhaka+"৳ inside Dhaka, "+CONFIG.deliveryOutside+"৳ anywhere else in Bangladesh (by courier).\nInside Dhaka: usually 1–3 days after the print is done.\nMade-to-order pieces get a lead time confirmed after you order — average turnaround is about a week. Doomsday pre-orders arrive in 7–10 days."},
  {q:"How do I pay?",
   k:["pay","payment","bkash","nagad","cod","cash","advance","invoice","transaction"],
   a:"At checkout you can pick Cash on delivery, bKash or Nagad.\nFor bKash or Nagad you Send Money to "+"01601333064"+" and paste the Transaction ID into the form — that's what confirms the order.\nCompanies can request an invoice."},
@@ -525,7 +525,7 @@ var WORKS = [
  {cat:"mech", label:"Mechanical",          title:"Gear & shaft assembly",   meta:["Functional","PETG","Moving parts"], img:"images/proj-gear.jpg"},
  {cat:"eee",  label:"EEE",                 title:"Electronics enclosure",   meta:["Custom fit","PLA","PCB housing"],   img:"images/proj-eee.jpg"},
  {cat:"prod", label:"Product / Industrial",title:"Bracket & mount set",     meta:["Batch","PLA+","Client"],            img:"images/proj-mech.jpg"},
- {cat:"rnd",  label:"Company R&D",         title:"Jig & fixture",           meta:["Assembly aid","Resin","Repeatable"],img:"images/proj-fixture.jpg"},
+ {cat:"rnd",  label:"Company R&D",         title:"Jig & fixture",           meta:["Assembly aid","PLA+","Repeatable"],img:"images/proj-fixture.jpg"},
  {cat:"prod", label:"Product / Industrial",title:"Small-batch parts run",   meta:["x20+","ABS","Production"],          img:"images/proj-parts.jpg"},
  {cat:"mech", label:"Mechanical",          title:"Precision cylinder part", meta:["Prototype","PETG","Test fit"],      img:"images/proj-cylinder.jpg"}
 ];
@@ -536,10 +536,10 @@ var WORKS = [
    If you rename a product, change it here too or it silently
    vanishes from the homepage. */
 var FEATURED_ON_HOME = [
+ "Doctor Doom Mask",
  "Zenitsu Nichirin Katana",
  "Kratos Headphone Stand",
- "Project Hail Mary Keychains",
- "লক্ষ্মী প্যাঁচা · Owl"
+ "Project Hail Mary Keychains"
 ];
 
 /* =====================================================================
@@ -573,7 +573,7 @@ var CAMPAIGN_LIVE = (function(){
 function campaignItems(){ return CATALOG.filter(function(p){ return !!p.campaign; }); }
 if(CAMPAIGN_ON && campaignItems().length){
   FAQ.unshift({q:CAMPAIGN.name+(CAMPAIGN_LIVE?" pre-order?":" collection?"),
-    k:["doomsday","pre-order","preorder","pre order","doom","loki","cyclops","visor","scarlet","wanda","tiara","time stone","agamotto","locket","sling","mjolnir"],
+    k:["doomsday","pre-order","preorder","pre order","doom","doom mask","doctor doom","loki","crown of loki","loki helmet","cyclops","cyclops visor","visor","scarlet","scarlet witch","wanda","tiara","doctor strange","time stone","agamotto","locket","sling","sling ring","mjolnir"],
     a:(CAMPAIGN_LIVE?"Avengers: "+CAMPAIGN.name+" pre-order — 50% off till 10 January 2027:\n":"Avengers: "+CAMPAIGN.name+" collection:\n")+
       campaignItems().map(function(p){ return p.name+" "+p.now+"৳"; }).join(" · ")+
       "\nNo advance payment — we call you within 1 day to confirm and deliver in 7–10 days. FREE Mjolnir keyring with the Doom mask or any 2 Doomsday pieces."+(CAMPAIGN_LIVE?" Stock is limited.":"")});
@@ -1138,7 +1138,7 @@ function initReveal(){
     if(e.isIntersecting){e.target.classList.add("in");
       if(e.target.querySelectorAll&&e.target.querySelectorAll(".stat .n").length)countup(e.target);
       io.unobserve(e.target);}
-  })},{threshold:.14});
+  })},{threshold:0, rootMargin:"0px 0px -8% 0px"}); /* threshold 0: tall blocks (the full product grid on a phone is many screens high) still appear */
   document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
   function countup(scope){
     scope.querySelectorAll(".stat .n").forEach(function(n){

@@ -137,7 +137,7 @@
         <div class="sheet__head"><b>Print capability</b><span>datasheet · v1</span></div>
         <table>
           <tr><td>Machine</td><td class="hl">Bambu Lab P1S + AMS — enclosed chamber, automatic multi-material</td></tr>
-          <tr><td>Process</td><td>FDM (fused deposition modelling), up to 16 colours per print</td></tr>
+          <tr><td>Process</td><td>FDM (fused deposition modelling), up to 4 colours per print</td></tr>
           <tr><td>Build volume</td><td class="hl">256 × 256 × 256 mm per part</td></tr>
           <tr><td>Larger parts</td><td>Sectioned, keyed &amp; bonded — near-seamless assembly</td></tr>
           <tr><td>Layer height</td><td>0.08 – 0.28 mm (detail vs. speed, chosen per job)</td></tr>
@@ -222,8 +222,9 @@
     </div>
     <div class="wgrid reveal" id="wgrid"></div>
 
-    <!-- EDIT HERE ▸ STATS (replace with your real numbers) -->
-    <div class="stats reveal">
+    <!-- EDIT HERE ▸ STATS — HIDDEN until we have real numbers.
+         Put the real counts in data-to="…", then delete  style="display:none"  below. -->
+    <div class="stats reveal" style="display:none">
       <div class="stat"><div class="n" data-to="240">0</div><div class="l">custom projects delivered</div></div>
       <div class="stat"><div class="n" data-to="15">0</div><div class="l">universities served</div></div>
       <div class="stat"><div class="n" data-to="30">0</div><div class="l">companies &amp; startups</div></div>
@@ -237,15 +238,15 @@
   </div>
 </section>
 
-<!-- REVIEWS -->
-<section class="sec band-white">
+<!-- REVIEWS — HIDDEN until we have real customer reviews.
+     To show it: add 2–3 real reviews below (copy the example line), then delete  style="display:none"  on the next line. -->
+<section class="sec band-white" style="display:none">
   <div class="wrap">
     <div class="shead reveal"><div><span class="eyebrow">From clients &amp; buyers</span><h2>What people say</h2></div></div>
-    <!-- EDIT HERE ▸ TESTIMONIALS (quote / name / place — replace with real ones) -->
+    <!-- EDIT HERE ▸ TESTIMONIALS — real reviews only. One line per review, like this example:
+      <div class="rev"><div class="stars">★★★★★</div><p>"What the customer said."</p><div class="who"><b>First name + initial</b> · City</div></div>
+    -->
     <div class="revs reveal">
-      <div class="rev"><div class="stars">★★★★★</div><p>"Sent our enclosure STEP file in the evening, had a quote by morning and printed parts that fit our PCB on the first try."</p><div class="who"><b>Product startup</b> · Dhaka</div></div>
-      <div class="rev"><div class="stars">★★★★★</div><p>"They printed my hull section from my own file. Saved my final defense — coming back for the next project."</p><div class="who"><b>Nusrat J.</b> · BUET</div></div>
-      <div class="rev"><div class="stars">★★★★★</div><p>"Ordered the Zenitsu katana for my brother's birthday — the detail is unreal. Delivered in 5 days, COD."</p><div class="who"><b>Tahmid R.</b> · Dhaka</div></div>
     </div>
   </div>
 </section>

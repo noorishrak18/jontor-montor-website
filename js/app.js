@@ -60,7 +60,7 @@ var CONFIG = {
 
   /* ---- TASK: DELIVERY — what you charge to deliver (৳) ----
      Plain numbers here, NO quote marks. */
-  deliveryDhaka:   70,
+  deliveryDhaka:   60,
   deliveryOutside: 130,
 
   /* ---- TASK: BKASH — the number customers Send Money to ---- */
@@ -366,6 +366,7 @@ var PRODUCTS = [
     badge:"pre" shows the red Pre-order badge.
     poster:true shows the whole 4:5 poster instead of a square crop. */
  {name:"Doctor Doom Mask", sub:"Marvel · Avengers: Doomsday", fandom:"Marvel & DC", type:"Cosplay mask", badge:"pre", campaign:"Doomsday", poster:true, now:"1550", was:"3100", img:"images/doom-mask.jpg",
+  imgs:["images/doom-mask.jpg","images/doom-mask-2.jpg","images/doom-mask-3.jpg","images/doom-mask-4.jpg","images/doom-mask-5.jpg","images/doom-mask-6.jpg"],
   desc:"Victor Von Doom does not ask. He rules. The iron faceplate of Marvel's greatest villain as a wearable mask — for cosplay, premiere night or the throne room shelf. Wear your character to the theatre.",
   specs:["Wearable mask","FREE Mjolnir keyring with this mask","Pre-order — no advance payment","Delivered in 7–10 days","Limited stock"]},
 
